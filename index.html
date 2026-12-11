@@ -28,7 +28,7 @@
   .hero h1 .accent { color: #E3B26A; }
   .hero p { margin-top: 10px; font-size: 15px; line-height: 1.6; color: #C9D4E2; max-width: 620px; }
   .stats { display: flex; gap: 10px; margin-top: 22px; flex-wrap: wrap; }
-  .stat { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); border-radius: 14px; padding: 12px 18px; min-width: 118px; }
+  .stat { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); border-radius: 14px; padding: 12px 18px; min-width: 104px; }
   .stat .num { font-size: 24px; font-weight: 800; }
   .stat .lbl { font-size: 11.5px; font-weight: 700; letter-spacing: .7px; text-transform: uppercase; color: #AFC2D8; margin-top: 2px; }
   .stat.done .num { color: #4ADE80; }
@@ -47,6 +47,12 @@
   .progress-line { margin-top: 14px; font-size: 14px; font-weight: 700; color: #33475E; }
   .progress-bar { height: 9px; background: #E7ECF2; border-radius: 999px; margin-top: 7px; overflow: hidden; }
   .progress-fill { height: 100%; width: 0; background: #22C55E; border-radius: 999px; transition: width .35s ease; }
+  .rule-note { margin-top: 13px; font-size: 13.5px; font-weight: 600; line-height: 1.6; color: #33475E; background: #F0FDF4; border: 1px solid #BBF7D0; border-radius: 12px; padding: 11px 13px; }
+  .rule-note b { color: #15803D; }
+  .auto-note { margin-top: 11px; font-size: 13px; font-weight: 600; color: #64748B; }
+  .auto-note b { color: #B07C34; }
+  .show-removed { display: flex; align-items: center; gap: 9px; margin-top: 13px; font-size: 13.5px; font-weight: 700; color: #33475E; cursor: pointer; }
+  .show-removed input { width: 18px; height: 18px; accent-color: #15803D; }
 
   /* Cards */
   .grid { display: grid; grid-template-columns: 1fr; gap: 18px; margin-top: 20px; }
@@ -54,36 +60,48 @@
   @media (min-width: 1080px){ .grid { grid-template-columns: 1fr 1fr 1fr; } }
   .card { background: #fff; border: 1px solid #E1E6EC; border-radius: 18px; overflow: hidden; box-shadow: 0 2px 10px rgba(15,35,64,.06); display: flex; flex-direction: column; }
   .card.downloaded { border-color: #86EFAC; box-shadow: 0 2px 14px rgba(21,128,61,.14); }
+  .card.completed { background: #F0FDF4; border: 2px solid #22C55E; box-shadow: 0 4px 20px rgba(21,128,61,.28); }
+  .card.removed { opacity: .72; border-style: dashed; }
   .poster-wrap { position: relative; background: #0F2340; }
   .poster { width: 100%; aspect-ratio: 4/3; object-fit: cover; object-position: center 30%; display: block; }
   .num-badge { position: absolute; top: 10px; left: 10px; background: #0F2340; color: #fff; font-size: 15px; font-weight: 800; padding: 5px 12px; border-radius: 999px; letter-spacing: .4px; box-shadow: 0 2px 8px rgba(0,0,0,.3); }
   .cat-badge { position: absolute; top: 10px; right: 10px; background: rgba(255,255,255,.94); color: #0F2340; font-size: 12px; font-weight: 800; padding: 5px 11px; border-radius: 999px; }
   .dur { position: absolute; bottom: 10px; right: 10px; background: rgba(0,0,0,.72); color: #fff; font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 6px; }
   .tick-badge { position: absolute; bottom: 10px; left: 10px; display: none; align-items: center; gap: 6px; background: #16A34A; color: #fff; font-size: 13px; font-weight: 800; padding: 6px 12px; border-radius: 999px; box-shadow: 0 3px 10px rgba(21,128,61,.45); }
-  .card.downloaded .tick-badge { display: inline-flex; }
+  .card.downloaded .tick-badge, .card.completed .tick-badge { display: inline-flex; }
+  .card.completed .tick-badge { font-size: 15px; padding: 8px 16px; letter-spacing: .5px; }
+  .removed-badge { position: absolute; bottom: 10px; left: 10px; background: #475569; color: #fff; font-size: 12.5px; font-weight: 800; padding: 6px 12px; border-radius: 999px; }
   .play-btn { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: none; border: none; cursor: pointer; }
   .play-btn span { width: 58px; height: 58px; border-radius: 50%; background: rgba(255,255,255,.95); display: flex; align-items: center; justify-content: center; font-size: 22px; color: #0F2340; box-shadow: 0 4px 16px rgba(0,0,0,.3); padding-left: 4px; }
   .preview { display: none; width: 100%; aspect-ratio: 9/13; border: none; background: #000; }
   .body { padding: 15px; display: flex; flex-direction: column; flex: 1; }
   .title { font-size: 17px; font-weight: 800; line-height: 1.35; }
   .meta { font-size: 12.5px; color: #64748B; margin: 5px 0 11px; font-weight: 600; }
+  .state-box { font-size: 13.5px; font-weight: 700; line-height: 1.55; border-radius: 11px; padding: 10px 12px; margin-bottom: 11px; background: #F8F9FA; border: 1px solid #ECEFF3; color: #33475E; }
+  .state-box .ok { color: #15803D; }
+  .state-box .wait { color: #B07C34; }
+  .state-box .count { font-weight: 800; color: #B45309; }
+  .card.completed .state-box { background: #DCFCE7; border-color: #86EFAC; color: #14532D; }
+  .completed-banner { display: none; text-align: center; background: #16A34A; color: #fff; font-size: 18px; font-weight: 900; letter-spacing: 1.2px; padding: 12px; border-radius: 12px; margin-bottom: 11px; }
+  .card.completed .completed-banner { display: block; }
   .desc { font-size: 13.5px; line-height: 1.55; color: #33475E; white-space: pre-wrap; background: #F8F9FA; border: 1px solid #ECEFF3; border-radius: 10px; padding: 10px 12px; }
+  .card.completed .desc { background: #fff; }
   .tags { font-size: 13px; color: #33658A; line-height: 1.5; margin-top: 9px; word-break: break-word; }
   .spacer { flex: 1; }
   .dl { display: block; text-align: center; background: #B07C34; color: #fff; font-size: 16px; font-weight: 800; padding: 15px; border-radius: 12px; text-decoration: none; margin-top: 15px; }
   .dl:active { background: #96682A; }
-  .card.downloaded .dl { background: #16A34A; }
-  .card.downloaded .dl:active { background: #15803D; }
-  .unmark { display: none; width: 100%; margin-top: 8px; padding: 9px; font-size: 13px; font-weight: 700; color: #15803D; background: #F0FDF4; border: 1px solid #BBF7D0; border-radius: 10px; cursor: pointer; }
-  .card.downloaded .unmark { display: block; }
+  .card.downloaded .dl, .card.completed .dl { background: #16A34A; }
+  .card.downloaded .dl:active, .card.completed .dl:active { background: #15803D; }
+  .reset-btn { display: none; width: 100%; margin-top: 8px; padding: 9px; font-size: 13px; font-weight: 700; color: #15803D; background: #fff; border: 1px solid #BBF7D0; border-radius: 10px; cursor: pointer; }
+  .card.has-state .reset-btn { display: block; }
   .copy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
   .copy-btn { padding: 11px 6px; font-size: 13.5px; font-weight: 700; border: 1.5px solid #0F2340; color: #0F2340; background: #fff; border-radius: 10px; cursor: pointer; }
   .copy-btn:active { background: #EAF0F6; }
   .copy-btn.done { background: #14707A; border-color: #14707A; color: #fff; }
+  .copy-btn.copied-mark { background: #16A34A; border-color: #16A34A; color: #fff; }
   .copy-all { grid-column: 1 / -1; background: #0F2340; color: #fff; }
-  .empty { text-align: center; color: #64748B; padding: 48px 0; font-size: 15px; grid-column: 1 / -1; }
-  .auto-note { margin-top: 12px; font-size: 13px; font-weight: 600; color: #64748B; }
-  .auto-note b { color: #B07C34; }
+  .copy-all.copied-mark { background: #16A34A; border-color: #16A34A; }
+  .empty { text-align: center; color: #64748B; padding: 48px 0; font-size: 15px; line-height: 1.7; grid-column: 1 / -1; }
   .date-section { margin-top: 30px; }
   .date-section:first-child { margin-top: 22px; }
   .date-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; border-bottom: 2px solid #D9DDE3; padding-bottom: 8px; }
@@ -95,6 +113,8 @@
   footer { background: #0F2340; color: #AFC2D8; margin-top: 10px; }
   .footer-in { max-width: 1080px; margin: 0 auto; padding: 26px 16px; display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; font-size: 13px; line-height: 1.6; }
   .footer-in b { color: #fff; }
+  .footer-in label { display: flex; align-items: center; gap: 9px; font-weight: 700; color: #DCE6F2; cursor: pointer; }
+  .footer-in input { width: 18px; height: 18px; accent-color: #22C55E; }
 </style>
 </head>
 <body>
@@ -107,8 +127,8 @@
     </div>
     <nav class="nav-links">
       <a href="#videos">All Videos</a>
-      <a href="#videos" data-nav-filter="pending">Not Downloaded</a>
-      <a href="#videos" data-nav-filter="downloaded">Downloaded</a>
+      <a href="#videos" data-nav-filter="pending">Remaining</a>
+      <a href="#videos" data-nav-filter="completed">Completed</a>
     </nav>
   </div>
 </header>
@@ -116,10 +136,11 @@
 <section class="hero">
   <div class="hero-in">
     <h1>Your videos, ready to <span class="accent">download &amp; post</span></h1>
-    <p>Every video comes with a ready-to-post title, description and hashtags. Tap download, copy the caption, and post — downloaded videos get a green tick so you never lose track in bulk.</p>
+    <p>Every video comes with a ready-to-post title, description and hashtags. Download the video, copy its full details, and it turns green as COMPLETED — so bulk work stays easy to track.</p>
     <div class="stats">
       <div class="stat"><div class="num" id="stat-total">–</div><div class="lbl">Total Videos</div></div>
       <div class="stat done"><div class="num" id="stat-downloaded">–</div><div class="lbl">✓ Downloaded</div></div>
+      <div class="stat done"><div class="num" id="stat-completed">–</div><div class="lbl">✓ Completed</div></div>
       <div class="stat"><div class="num" id="stat-pending">–</div><div class="lbl">Remaining</div></div>
     </div>
   </div>
@@ -130,9 +151,11 @@
     <input class="search" id="search" type="search" placeholder="Search videos… (e.g. maths, story, website, #003)">
     <div class="filter-row" id="status-filters"></div>
     <div class="filter-row" id="cat-filters"></div>
-    <div class="progress-line" id="progress-line">Downloaded: 0 / Total: 0</div>
+    <div class="progress-line" id="progress-line">Completed: 0 / Total: 0</div>
     <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+    <p class="rule-note">✅ <b>Download a video and copy its full details to complete it.</b> Completed videos turn green and leave this page after 30 minutes. Downloaded videos without copied details are removed after 1 hour.</p>
     <p class="auto-note">🗓️ Videos are grouped by date, newest first. <b>Videos older than 7 days are automatically removed from this page.</b></p>
+    <label class="show-removed"><input type="checkbox" id="show-removed"> Show completed / removed videos</label>
   </div>
   <div id="list"><div class="empty">Loading videos…</div></div>
 </main>
@@ -140,27 +163,83 @@
 <footer>
   <div class="footer-in">
     <div><b>Video Library</b><br>High-quality downloads with ready-to-post captions.</div>
-    <div>Green tick = already downloaded on this device.<br>New videos appear here automatically. Videos older than 7 days are removed from this page.</div>
+    <div>Green ✓ COMPLETED = downloaded + full details copied.<br>Completed videos leave this page after 30 minutes.<br>New videos appear here automatically. Videos older than 7 days are removed from this page.</div>
+    <label><input type="checkbox" id="show-removed-footer"> Show completed / removed videos</label>
   </div>
 </footer>
 
 <script>
-let VIDEOS = [], activeCat = "All", activeStatus = "all";
+let VIDEOS = [], activeCat = "All", activeStatus = "all", showRemoved = false;
 const list = document.getElementById("list");
 const searchEl = document.getElementById("search");
-const LS_KEY = "video_library_downloaded_v1";
 
-function loadDownloaded(){
-  try { return new Set(JSON.parse(localStorage.getItem(LS_KEY) || "[]")); }
-  catch(e){ return new Set(); }
+/* ---- Completion tracking (per device, localStorage timestamps) ----
+   State per video: { downloadedAt, copiedAt, parts: {title, description, hashtags} }
+   COMPLETED  = downloaded AND full details copied.
+   Leaves page at whichever comes first:
+     completedAt + 30 minutes   OR   downloadedAt + 1 hour (details not copied).
+   Data is never deleted — removed videos are only hidden, and can be
+   brought back with "Show completed / removed videos" + Reset. */
+const LS_STATE = "video_library_state_v2";
+const LS_OLD = "video_library_downloaded_v1";
+const MIN = 60 * 1000;
+const COPY_WINDOW_MS = 60 * MIN;      /* download -> copy details within 1 hour */
+const COMPLETED_LINGER_MS = 30 * MIN; /* completed -> leaves after 30 minutes */
+
+function loadState(){
+  let st = {};
+  try { st = JSON.parse(localStorage.getItem(LS_STATE) || "{}") || {}; } catch(e){}
+  /* Migrate the old green-tick list: those videos count as downloaded now,
+     so their 1-hour copy window starts from this first visit. */
+  try {
+    const old = JSON.parse(localStorage.getItem(LS_OLD) || "[]");
+    let changed = false;
+    (Array.isArray(old) ? old : []).forEach(id => {
+      if (!st[id]) { st[id] = { downloadedAt: Date.now() }; changed = true; }
+    });
+    if (changed) localStorage.setItem(LS_STATE, JSON.stringify(st));
+    if (old.length) localStorage.removeItem(LS_OLD);
+  } catch(e){}
+  return st;
 }
-let downloaded = loadDownloaded();
-function saveDownloaded(){
-  try { localStorage.setItem(LS_KEY, JSON.stringify([...downloaded])); } catch(e){}
+let state = loadState();
+function saveState(){
+  try { localStorage.setItem(LS_STATE, JSON.stringify(state)); } catch(e){}
 }
-function isDownloaded(v){ return downloaded.has(v.id); }
+function st(v){ return state[v.id] || {}; }
+function isDownloaded(v){ return !!st(v).downloadedAt; }
+function isCopied(v){ return !!st(v).copiedAt; }
+function completedAt(v){
+  const s = st(v);
+  return (s.downloadedAt && s.copiedAt) ? Math.max(s.downloadedAt, s.copiedAt) : null;
+}
+function isCompleted(v){ return !!completedAt(v); }
+function removalAt(v){
+  const s = st(v), done = completedAt(v);
+  const times = [];
+  if (done) times.push(done + COMPLETED_LINGER_MS);
+  if (s.downloadedAt) times.push(s.downloadedAt + COPY_WINDOW_MS);
+  return times.length ? Math.min(...times) : null;
+}
+function isRemoved(v){
+  const r = removalAt(v);
+  return r !== null && Date.now() >= r;
+}
+function hasState(v){ const s = st(v); return !!(s.downloadedAt || s.copiedAt); }
+
 function numLabel(v){ return "#" + String(v.number || 0).padStart(3, "0"); }
 function esc(s){ return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function fmtTime(ts){
+  const d = new Date(ts);
+  let h = d.getHours(); const m = String(d.getMinutes()).padStart(2, "0");
+  const ampm = h >= 12 ? "PM" : "AM"; h = h % 12 || 12;
+  return h + ":" + m + " " + ampm;
+}
+function minsLeft(ts){
+  const mins = Math.ceil((ts - Date.now()) / MIN);
+  if (mins <= 0) return "less than 1 min";
+  return mins + " min";
+}
 
 /* Date-wise structure + 7-day auto-remove (display only — videos.json
    data is never deleted, old videos are simply not shown). */
@@ -178,7 +257,7 @@ function ageInDays(v){
   if (!d) return 0; /* no date recorded — keep showing it */
   return Math.floor((startOfDay(new Date()) - startOfDay(d)) / 86400000);
 }
-function isVisible(v){ return ageInDays(v) <= MAX_AGE_DAYS; }
+function isDateVisible(v){ return ageInDays(v) <= MAX_AGE_DAYS; }
 function formatDate(v){
   const d = videoDate(v);
   if (!d) return "";
@@ -189,6 +268,10 @@ function dateHeading(v){
   if (age <= 0) return "Today";
   if (age === 1) return "Yesterday";
   return formatDate(v);
+}
+/* Videos counted/shown on the page right now (7-day rule + removal rule). */
+function pageVideos(){
+  return VIDEOS.filter(v => isDateVisible(v) && (showRemoved || !isRemoved(v)));
 }
 
 async function copyText(text, btn){
@@ -205,59 +288,93 @@ async function copyText(text, btn){
   btn.textContent = ok ? "✓ Copied!" : "Copy failed — tap again";
   btn.classList.add("done");
   setTimeout(() => { btn.textContent = old; btn.classList.remove("done"); }, 1600);
+  return ok;
 }
 
 function updateStats(){
-  const total = VIDEOS.length;
-  const done = VIDEOS.filter(isDownloaded).length;
+  const page = pageVideos();
+  const total = page.length;
+  const dl = page.filter(isDownloaded).length;
+  const done = page.filter(isCompleted).length;
   document.getElementById("stat-total").textContent = total;
-  document.getElementById("stat-downloaded").textContent = done;
+  document.getElementById("stat-downloaded").textContent = dl;
+  document.getElementById("stat-completed").textContent = done;
   document.getElementById("stat-pending").textContent = total - done;
-  document.getElementById("progress-line").textContent = "Downloaded: " + done + " / Total: " + total;
+  document.getElementById("progress-line").textContent =
+    "Completed: " + done + " / Total: " + total + "  •  Downloaded: " + dl + "  •  Remaining: " + (total - done);
   document.getElementById("progress-fill").style.width = (total ? (done / total * 100) : 0) + "%";
+}
+
+function stateBoxHtml(v){
+  const s = st(v), done = completedAt(v), rem = removalAt(v), removed = isRemoved(v);
+  const lines = [];
+  if (removed) lines.push('<span class="wait">Removed from this page</span> — tap Reset below to bring it back as new.');
+  if (s.downloadedAt) lines.push('<span class="ok">✓ Downloaded</span> at ' + fmtTime(s.downloadedAt));
+  if (s.copiedAt) lines.push('<span class="ok">✓ Details Copied</span> at ' + fmtTime(s.copiedAt));
+  if (done && !removed){
+    lines.push('<span class="ok">✓ COMPLETED</span> — leaves this page in <span class="count" data-countdown="' + rem + '">' + minsLeft(rem) + '</span>.');
+  } else if (s.downloadedAt && !s.copiedAt && !removed){
+    lines.push('Now copy the full details within 1 hour — leaves this page in <span class="count" data-countdown="' + rem + '">' + minsLeft(rem) + '</span>.');
+  } else if (!s.downloadedAt && s.copiedAt && !removed){
+    lines.push('Now download the video to complete it.');
+  } else if (!hasState(v)){
+    lines.push('Step 1: Download the video &nbsp;•&nbsp; Step 2: Copy the full details');
+  }
+  return '<div class="state-box">' + lines.join("<br>") + "</div>";
 }
 
 function render(){
   updateStats();
   const q = searchEl.value.trim().toLowerCase();
-  const items = VIDEOS.filter(v =>
+  const statusMatch = v =>
+    activeStatus === "all" ? true
+    : activeStatus === "pending" ? !isCompleted(v)
+    : activeStatus === "downloaded" ? isDownloaded(v)
+    : activeStatus === "completed" ? isCompleted(v)
+    : true;
+  const items = pageVideos().filter(v =>
     (activeCat === "All" || v.category === activeCat) &&
-    (activeStatus === "all" || (activeStatus === "downloaded") === isDownloaded(v)) &&
+    statusMatch(v) &&
     (!q || (numLabel(v) + " " + v.title + " " + v.description + " " + v.hashtags + " " + formatDate(v) + " " + dateHeading(v)).toLowerCase().includes(q))
   );
-  if (!VIDEOS.length){
-    list.innerHTML = '<div class="empty">No new videos right now.<br>Videos older than 7 days are automatically removed from this page — new videos will appear here as soon as they are added.</div>';
+  if (!pageVideos().length){
+    list.innerHTML = '<div class="empty">No new videos right now.<br>Completed videos leave this page after 30 minutes, and videos older than 7 days are automatically removed — new videos will appear here as soon as they are added.</div>';
     return;
   }
   if (!items.length){ list.innerHTML = '<div class="empty">No videos found. Try a different search or filter.</div>'; return; }
 
   const cardHtml = (v, i) => {
-    const done = isDownloaded(v);
+    const dl = isDownloaded(v), done = isCompleted(v), removed = isRemoved(v);
+    const cls = ["card", dl && !done ? "downloaded" : "", done ? "completed" : "", removed ? "removed" : "", hasState(v) ? "has-state" : ""].filter(Boolean).join(" ");
     return `
-    <article class="card ${done ? "downloaded" : ""}" data-card="${esc(v.id)}">
+    <article class="${cls}" data-card="${esc(v.id)}">
       <div class="poster-wrap">
         <img class="poster" src="${esc(v.poster)}" alt="${esc(v.title)}" loading="lazy">
         <span class="num-badge">${numLabel(v)}</span>
         <span class="cat-badge">${esc(v.category)}</span>
         <span class="dur">${esc(v.duration || "")}</span>
-        <span class="tick-badge">✓ Downloaded</span>
+        ${removed ? '<span class="removed-badge">Removed from page</span>'
+                  : done ? '<span class="tick-badge">✓ COMPLETED</span>'
+                  : dl ? '<span class="tick-badge">✓ Downloaded</span>' : ""}
         <button class="play-btn" data-play="${i}" aria-label="Play preview"><span>▶</span></button>
       </div>
       <iframe class="preview" id="prev-${i}" allow="autoplay" allowfullscreen title="Video preview"></iframe>
       <div class="body">
+        <div class="completed-banner">✓ COMPLETED</div>
         <div class="title">${esc(v.title)}</div>
         <div class="meta">Video ${numLabel(v)} &nbsp;•&nbsp; ${esc(v.category)} &nbsp;•&nbsp; ${esc(formatDate(v))}</div>
+        ${stateBoxHtml(v)}
         <div class="desc">${esc(v.description)}</div>
         <div class="tags">${esc(v.hashtags)}</div>
         <div class="spacer"></div>
-        <a class="dl" data-download="${i}" href="https://drive.google.com/uc?id=${v.drive_id}&export=download">${done ? "✓ Downloaded — Download Again" : "⬇ Download Video (High Quality)"}</a>
-        <button class="unmark" data-unmark="${i}">Remove green tick (mark as not downloaded)</button>
+        <a class="dl" data-download="${i}" href="https://drive.google.com/uc?id=${v.drive_id}&export=download">${dl ? "✓ Downloaded — Download Again" : "⬇ Download Video (High Quality)"}</a>
+        <button class="reset-btn" data-reset="${i}">Reset — mark as new (bring back if removed)</button>
         <div class="copy-grid">
           <button class="copy-btn" data-copy="title" data-i="${i}">Copy Title</button>
           <button class="copy-btn" data-copy="description" data-i="${i}">Copy Description</button>
           <button class="copy-btn" data-copy="hashtags" data-i="${i}">Copy Hashtags</button>
           <button class="copy-btn" data-copy="pinned" data-i="${i}">Copy Pinned Comment</button>
-          <button class="copy-btn copy-all" data-copy="all" data-i="${i}">📋 Copy Full Caption (Description + Hashtags)</button>
+          <button class="copy-btn copy-all ${isCopied(v) ? "copied-mark" : ""}" data-copy="all" data-i="${i}">${isCopied(v) ? "✓ Details Copied — Copy Again" : "📋 Copy Full Caption (Description + Hashtags)"}</button>
         </div>
       </div>
     </article>`;
@@ -304,26 +421,23 @@ function render(){
   list.querySelectorAll("[data-download]").forEach(a => {
     a.addEventListener("click", () => {
       const v = items[+a.dataset.download];
-      downloaded.add(v.id);
-      saveDownloaded();
-      // Update this card + counters in place (no full re-render, so the
-      // download navigation is never disturbed).
-      const card = a.closest(".card");
-      card.classList.add("downloaded");
-      a.textContent = "✓ Downloaded — Download Again";
-      updateStats();
+      if (!state[v.id]) state[v.id] = {};
+      if (!state[v.id].downloadedAt) state[v.id].downloadedAt = Date.now();
+      saveState();
+      /* Re-render after a tick so the download navigation is never disturbed. */
+      setTimeout(render, 60);
     });
   });
-  list.querySelectorAll("[data-unmark]").forEach(btn => {
+  list.querySelectorAll("[data-reset]").forEach(btn => {
     btn.addEventListener("click", () => {
-      const v = items[+btn.dataset.unmark];
-      downloaded.delete(v.id);
-      saveDownloaded();
+      const v = items[+btn.dataset.reset];
+      delete state[v.id];
+      saveState();
       render();
     });
   });
   list.querySelectorAll("[data-copy]").forEach(btn => {
-    btn.addEventListener("click", () => {
+    btn.addEventListener("click", async () => {
       const v = items[+btn.dataset.i];
       const kind = btn.dataset.copy;
       const text = kind === "title" ? v.title
@@ -331,14 +445,44 @@ function render(){
         : kind === "hashtags" ? v.hashtags
         : kind === "pinned" ? (v.pinned_comment || "")
         : v.description + "\n\n" + v.hashtags;
-      copyText(text, btn);
+      const ok = await copyText(text, btn);
+      if (!ok) return;
+      if (!state[v.id]) state[v.id] = {};
+      const s = state[v.id];
+      if (kind === "all") {
+        if (!s.copiedAt) s.copiedAt = Date.now();
+      } else if (kind === "title" || kind === "description" || kind === "hashtags") {
+        /* Copying title + description + hashtags separately also counts
+           as full details copied. */
+        s.parts = s.parts || {};
+        s.parts[kind] = true;
+        if (s.parts.title && s.parts.description && s.parts.hashtags && !s.copiedAt) {
+          s.copiedAt = Date.now();
+        }
+      }
+      saveState();
+      setTimeout(render, 1700); /* let the "✓ Copied!" feedback show first */
     });
   });
 }
 
+/* Live countdowns + auto-removal while the page stays open.
+   Only the countdown text is touched each tick (playing previews and
+   scroll position are left alone); a full re-render happens only when
+   a video actually crosses its removal time. */
+setInterval(() => {
+  let crossed = false;
+  document.querySelectorAll("[data-countdown]").forEach(el => {
+    const rem = +el.dataset.countdown;
+    if (Date.now() >= rem) crossed = true;
+    else el.textContent = minsLeft(rem);
+  });
+  if (crossed && VIDEOS.length) render();
+}, 20000);
+
 function renderFilters(){
   const statusEl = document.getElementById("status-filters");
-  const statuses = [["all", "All Videos"], ["pending", "Not Downloaded"], ["downloaded", "✓ Downloaded"]];
+  const statuses = [["all", "All Videos"], ["pending", "Remaining"], ["downloaded", "✓ Downloaded"], ["completed", "✓ Completed"]];
   statusEl.innerHTML = '<span class="filter-label">Status</span>' + statuses.map(([key, label]) =>
     `<button class="chip status ${key === activeStatus ? "active" : ""}" data-status="${key}">${label}</button>`).join("");
   statusEl.querySelectorAll("[data-status]").forEach(ch => ch.addEventListener("click", () => {
@@ -346,7 +490,7 @@ function renderFilters(){
   }));
 
   const catEl = document.getElementById("cat-filters");
-  const cats = ["All", ...new Set(VIDEOS.map(v => v.category))];
+  const cats = ["All", ...new Set(VIDEOS.filter(isDateVisible).map(v => v.category))];
   catEl.innerHTML = '<span class="filter-label">Category</span>' + cats.map(c =>
     `<button class="chip ${c === activeCat ? "active" : ""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
   catEl.querySelectorAll("[data-cat]").forEach(ch => ch.addEventListener("click", () => {
@@ -359,13 +503,17 @@ document.querySelectorAll("[data-nav-filter]").forEach(a => {
     activeStatus = a.dataset.navFilter; renderFilters(); render();
   });
 });
+const showRemovedBoxes = [document.getElementById("show-removed"), document.getElementById("show-removed-footer")];
+showRemovedBoxes.forEach(box => box.addEventListener("change", () => {
+  showRemoved = box.checked;
+  showRemovedBoxes.forEach(b => { b.checked = showRemoved; });
+  render();
+}));
 searchEl.addEventListener("input", render);
 fetch("videos.json?v=" + Date.now())
   .then(r => r.json())
   .then(d => {
-    /* Auto-remove from display: videos older than 7 days are hidden
-       (their data stays safe in videos.json). Stats count visible only. */
-    VIDEOS = (d.videos || []).filter(isVisible)
+    VIDEOS = (d.videos || [])
       .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")) || (b.number || 0) - (a.number || 0));
     renderFilters(); render();
   })
