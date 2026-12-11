@@ -10,7 +10,8 @@
    "drive_id": "1JEiv-WjGwUJy1LmovpaEjStRvccO8PRG",
    "description": "Ruko! 🤯 1+2+3... 100 tak jodo — calculator allowed nahi hai!\n\nSchool me ye trick koi nahi sikhata… lekin jawab sirf EK LINE me chhupa hai! 🔥\n1+100, 2+99, 3+98 — har pair ka jawab same!\n\n❓ AB TUM BATAO: 1 se 50 tak ka jawab — 1275 ya 2550?\n👇 Jawab COMMENT me likho — sahi jawab pin karunga!",
    "hashtags": "#maths #mathtricks #gauss #class10maths #mathshorts #hindimaths #education #mathreels #trick",
-   "pinned_comment": "1 se 50 tak = 1275 ya 2550? 🤔 Pehle comment karo, phir socho! Sahi jawab wala comment pin hoga 📌"
+   "pinned_comment": "1 se 50 tak = 1275 ya 2550? 🤔 Pehle comment karo, phir socho! Sahi jawab wala comment pin hoga 📌",
+   "number": 5
   },
   {
    "category": "Maths",
@@ -22,10 +23,11 @@
    "id": "pythagoras-60s",
    "pinned_comment": "Sides 6 aur 8 = teesri side 10 ya 14? 🤔 Pehle comment karo, phir socho! Sahi jawab wala comment pin hoga 📌",
    "poster": "posters/pythagoras.jpg",
-   "title": "Pythagoras — a² + b² = c² hi kyun hota hai?"
+   "title": "Pythagoras — a² + b² = c² hi kyun hota hai?",
+   "number": 4
   },
   {
-   "category": "Kahani",
+   "category": "Story",
    "date": "2026-12-11",
    "description": "Ek chhota sa diya… aur poori raat ka toofaan! 🪔🌪️\n\nHawa use bujhane aayi thi — lekin aakhir me jo hua, wo kisi ne nahi socha tha… 🌙✨\n\n👇 Comment karo: DIYA\nAgli kahani kaisi ho, ye bhi batao!",
    "drive_id": "1GOqxr62fSskFMok1e1vPI7YRSwSiq1X6",
@@ -34,7 +36,8 @@
    "id": "diya-aur-hawa",
    "pinned_comment": "Comment me sirf ek shabd likho: DIYA 🪔 Aur batao — agli kahani kis par banau?",
    "poster": "posters/diya-hawa.jpg",
-   "title": "Diya aur Hawa — Ek chhota sa diya, poori raat ka toofaan!"
+   "title": "Diya aur Hawa — Ek chhota sa diya, poori raat ka toofaan!",
+   "number": 3
   },
   {
    "category": "Maths",
@@ -46,7 +49,8 @@
    "id": "circle-area-60s",
    "pinned_comment": "Radius double = area 2× ya 4×? 🤔 Pehle comment karo, phir socho! Sahi jawab wala comment pin hoga 📌",
    "poster": "posters/circle-area.jpg",
-   "title": "Circle ka Area πr² hi kyun hota hai?"
+   "title": "Circle ka Area πr² hi kyun hota hai?",
+   "number": 2
   },
   {
    "category": "Promo",
@@ -58,7 +62,8 @@
    "id": "developerx-website-promo",
    "pinned_comment": "Website chahiye? Comment me \"WEBSITE\" likho 👇 Price ₹15,000 se shuru — main khud reply karunga. — Developerx.live",
    "poster": "posters/developerx-promo.jpg",
-   "title": "Business hai, website nahi? — Developerx.live"
+   "title": "Business hai, website nahi? — Developerx.live",
+   "number": 1
   }
  ]
 }

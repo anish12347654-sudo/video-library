@@ -1,64 +1,156 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Video Library — Download + Caption</title>
+<title>Video Library — Download Videos & Copy Captions</title>
+<meta name="description" content="Download high-quality videos and copy ready-to-post titles, descriptions and hashtags.">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #F4F6F8; color: #1E2A3A; }
-  header { background: #0F2340; color: #fff; padding: 20px 16px 16px; }
-  header h1 { font-size: 22px; font-weight: 700; }
-  header p { font-size: 13px; color: #C9D4E2; margin-top: 4px; }
-  .wrap { max-width: 560px; margin: 0 auto; padding: 14px 12px 40px; }
-  .search { width: 100%; padding: 12px 14px; font-size: 15px; border: 1px solid #D9DDE3; border-radius: 12px; background: #fff; outline: none; }
-  .search:focus { border-color: #33658A; }
-  .filters { display: flex; gap: 8px; margin: 12px 0 16px; flex-wrap: wrap; }
-  .chip { padding: 8px 16px; border-radius: 999px; border: 1px solid #C9D4E2; background: #fff; font-size: 14px; font-weight: 600; color: #33475E; cursor: pointer; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #F4F6F8; color: #1E2A3A; }
+  a { color: inherit; }
+
+  /* Header / nav */
+  .topbar { background: #0F2340; color: #fff; position: sticky; top: 0; z-index: 20; box-shadow: 0 2px 12px rgba(15,35,64,.25); }
+  .topbar-in { max-width: 1080px; margin: 0 auto; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 800; letter-spacing: .2px; }
+  .brand .logo { width: 36px; height: 36px; border-radius: 10px; background: #B07C34; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+  .brand small { display: block; font-size: 11px; font-weight: 600; color: #C9D4E2; letter-spacing: .6px; text-transform: uppercase; }
+  .nav-links { display: flex; gap: 18px; font-size: 14px; font-weight: 600; }
+  .nav-links a { color: #DCE6F2; text-decoration: none; }
+  .nav-links a:hover { color: #fff; }
+  @media (max-width: 560px){ .nav-links { display: none; } }
+
+  /* Hero */
+  .hero { background: linear-gradient(160deg, #0F2340 0%, #17365F 100%); color: #fff; }
+  .hero-in { max-width: 1080px; margin: 0 auto; padding: 34px 16px 30px; }
+  .hero h1 { font-size: clamp(26px, 6vw, 40px); font-weight: 800; line-height: 1.15; }
+  .hero h1 .accent { color: #E3B26A; }
+  .hero p { margin-top: 10px; font-size: 15px; line-height: 1.6; color: #C9D4E2; max-width: 620px; }
+  .stats { display: flex; gap: 10px; margin-top: 22px; flex-wrap: wrap; }
+  .stat { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); border-radius: 14px; padding: 12px 18px; min-width: 118px; }
+  .stat .num { font-size: 24px; font-weight: 800; }
+  .stat .lbl { font-size: 11.5px; font-weight: 700; letter-spacing: .7px; text-transform: uppercase; color: #AFC2D8; margin-top: 2px; }
+  .stat.done .num { color: #4ADE80; }
+
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 20px 14px 48px; }
+
+  /* Toolbar */
+  .toolbar { background: #fff; border: 1px solid #E1E6EC; border-radius: 16px; padding: 14px; box-shadow: 0 2px 10px rgba(15,35,64,.05); }
+  .search { width: 100%; padding: 13px 15px; font-size: 15px; border: 1px solid #D9DDE3; border-radius: 12px; background: #F8F9FA; outline: none; }
+  .search:focus { border-color: #33658A; background: #fff; }
+  .filter-row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; align-items: center; }
+  .filter-label { font-size: 12px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; color: #64748B; margin-right: 2px; }
+  .chip { padding: 8px 15px; border-radius: 999px; border: 1px solid #C9D4E2; background: #fff; font-size: 13.5px; font-weight: 700; color: #33475E; cursor: pointer; }
   .chip.active { background: #0F2340; color: #fff; border-color: #0F2340; }
-  .card { background: #fff; border: 1px solid #E1E6EC; border-radius: 16px; overflow: hidden; margin-bottom: 18px; box-shadow: 0 2px 10px rgba(15,35,64,.06); }
+  .chip.status.active { background: #15803D; border-color: #15803D; }
+  .progress-line { margin-top: 14px; font-size: 14px; font-weight: 700; color: #33475E; }
+  .progress-bar { height: 9px; background: #E7ECF2; border-radius: 999px; margin-top: 7px; overflow: hidden; }
+  .progress-fill { height: 100%; width: 0; background: #22C55E; border-radius: 999px; transition: width .35s ease; }
+
+  /* Cards */
+  .grid { display: grid; grid-template-columns: 1fr; gap: 18px; margin-top: 20px; }
+  @media (min-width: 760px){ .grid { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1080px){ .grid { grid-template-columns: 1fr 1fr 1fr; } }
+  .card { background: #fff; border: 1px solid #E1E6EC; border-radius: 18px; overflow: hidden; box-shadow: 0 2px 10px rgba(15,35,64,.06); display: flex; flex-direction: column; }
+  .card.downloaded { border-color: #86EFAC; box-shadow: 0 2px 14px rgba(21,128,61,.14); }
   .poster-wrap { position: relative; background: #0F2340; }
   .poster { width: 100%; aspect-ratio: 4/3; object-fit: cover; object-position: center 30%; display: block; }
-  .badge { position: absolute; top: 10px; left: 10px; background: rgba(15,35,64,.88); color: #fff; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
-  .dur { position: absolute; bottom: 10px; right: 10px; background: rgba(0,0,0,.7); color: #fff; font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 6px; }
+  .num-badge { position: absolute; top: 10px; left: 10px; background: #0F2340; color: #fff; font-size: 15px; font-weight: 800; padding: 5px 12px; border-radius: 999px; letter-spacing: .4px; box-shadow: 0 2px 8px rgba(0,0,0,.3); }
+  .cat-badge { position: absolute; top: 10px; right: 10px; background: rgba(255,255,255,.94); color: #0F2340; font-size: 12px; font-weight: 800; padding: 5px 11px; border-radius: 999px; }
+  .dur { position: absolute; bottom: 10px; right: 10px; background: rgba(0,0,0,.72); color: #fff; font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 6px; }
+  .tick-badge { position: absolute; bottom: 10px; left: 10px; display: none; align-items: center; gap: 6px; background: #16A34A; color: #fff; font-size: 13px; font-weight: 800; padding: 6px 12px; border-radius: 999px; box-shadow: 0 3px 10px rgba(21,128,61,.45); }
+  .card.downloaded .tick-badge { display: inline-flex; }
   .play-btn { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: none; border: none; cursor: pointer; }
-  .play-btn span { width: 58px; height: 58px; border-radius: 50%; background: rgba(255,255,255,.94); display: flex; align-items: center; justify-content: center; font-size: 22px; color: #0F2340; box-shadow: 0 4px 16px rgba(0,0,0,.3); padding-left: 4px; }
+  .play-btn span { width: 58px; height: 58px; border-radius: 50%; background: rgba(255,255,255,.95); display: flex; align-items: center; justify-content: center; font-size: 22px; color: #0F2340; box-shadow: 0 4px 16px rgba(0,0,0,.3); padding-left: 4px; }
   .preview { display: none; width: 100%; aspect-ratio: 9/13; border: none; background: #000; }
-  .body { padding: 14px; }
-  .title { font-size: 17px; font-weight: 700; line-height: 1.35; }
-  .date { font-size: 12px; color: #64748B; margin: 4px 0 10px; }
-  .desc { font-size: 14px; line-height: 1.55; color: #33475E; white-space: pre-wrap; background: #F8F9FA; border: 1px solid #ECEFF3; border-radius: 10px; padding: 10px 12px; }
-  .tags { font-size: 13px; color: #33658A; line-height: 1.5; margin-top: 8px; word-break: break-word; }
-  .dl { display: block; text-align: center; background: #B07C34; color: #fff; font-size: 16px; font-weight: 700; padding: 14px; border-radius: 12px; text-decoration: none; margin-top: 14px; }
+  .body { padding: 15px; display: flex; flex-direction: column; flex: 1; }
+  .title { font-size: 17px; font-weight: 800; line-height: 1.35; }
+  .meta { font-size: 12.5px; color: #64748B; margin: 5px 0 11px; font-weight: 600; }
+  .desc { font-size: 13.5px; line-height: 1.55; color: #33475E; white-space: pre-wrap; background: #F8F9FA; border: 1px solid #ECEFF3; border-radius: 10px; padding: 10px 12px; }
+  .tags { font-size: 13px; color: #33658A; line-height: 1.5; margin-top: 9px; word-break: break-word; }
+  .spacer { flex: 1; }
+  .dl { display: block; text-align: center; background: #B07C34; color: #fff; font-size: 16px; font-weight: 800; padding: 15px; border-radius: 12px; text-decoration: none; margin-top: 15px; }
   .dl:active { background: #96682A; }
-  .copy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
-  .copy-btn { padding: 11px 6px; font-size: 13.5px; font-weight: 600; border: 1.5px solid #0F2340; color: #0F2340; background: #fff; border-radius: 10px; cursor: pointer; }
+  .card.downloaded .dl { background: #16A34A; }
+  .card.downloaded .dl:active { background: #15803D; }
+  .unmark { display: none; width: 100%; margin-top: 8px; padding: 9px; font-size: 13px; font-weight: 700; color: #15803D; background: #F0FDF4; border: 1px solid #BBF7D0; border-radius: 10px; cursor: pointer; }
+  .card.downloaded .unmark { display: block; }
+  .copy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .copy-btn { padding: 11px 6px; font-size: 13.5px; font-weight: 700; border: 1.5px solid #0F2340; color: #0F2340; background: #fff; border-radius: 10px; cursor: pointer; }
   .copy-btn:active { background: #EAF0F6; }
   .copy-btn.done { background: #14707A; border-color: #14707A; color: #fff; }
   .copy-all { grid-column: 1 / -1; background: #0F2340; color: #fff; }
-  .empty { text-align: center; color: #64748B; padding: 40px 0; font-size: 15px; }
-  footer { text-align: center; font-size: 12px; color: #94A3B8; padding: 10px; }
+  .empty { text-align: center; color: #64748B; padding: 48px 0; font-size: 15px; grid-column: 1 / -1; }
+
+  footer { background: #0F2340; color: #AFC2D8; margin-top: 10px; }
+  .footer-in { max-width: 1080px; margin: 0 auto; padding: 26px 16px; display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; font-size: 13px; line-height: 1.6; }
+  .footer-in b { color: #fff; }
 </style>
 </head>
 <body>
-<header>
-  <h1>🎬 Video Library</h1>
-  <p>Har video yahan milega — download karo, caption copy karo, post karo.</p>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <span class="logo">▶</span>
+      <span>Video Library<small>Download • Copy • Post</small></span>
+    </div>
+    <nav class="nav-links">
+      <a href="#videos">All Videos</a>
+      <a href="#videos" data-nav-filter="pending">Not Downloaded</a>
+      <a href="#videos" data-nav-filter="downloaded">Downloaded</a>
+    </nav>
+  </div>
 </header>
-<div class="wrap">
-  <input class="search" id="search" type="search" placeholder="Video dhundho… (jaise: maths, diya, website)">
-  <div class="filters" id="filters"></div>
-  <div id="list"><div class="empty">Video load ho rahe hain…</div></div>
-</div>
-<footer>Developerx.live • Video Library</footer>
+
+<section class="hero">
+  <div class="hero-in">
+    <h1>Your videos, ready to <span class="accent">download &amp; post</span></h1>
+    <p>Every video comes with a ready-to-post title, description and hashtags. Tap download, copy the caption, and post — downloaded videos get a green tick so you never lose track in bulk.</p>
+    <div class="stats">
+      <div class="stat"><div class="num" id="stat-total">–</div><div class="lbl">Total Videos</div></div>
+      <div class="stat done"><div class="num" id="stat-downloaded">–</div><div class="lbl">✓ Downloaded</div></div>
+      <div class="stat"><div class="num" id="stat-pending">–</div><div class="lbl">Remaining</div></div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap" id="videos">
+  <div class="toolbar">
+    <input class="search" id="search" type="search" placeholder="Search videos… (e.g. maths, story, website, #003)">
+    <div class="filter-row" id="status-filters"></div>
+    <div class="filter-row" id="cat-filters"></div>
+    <div class="progress-line" id="progress-line">Downloaded: 0 / Total: 0</div>
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+  </div>
+  <div class="grid" id="list"><div class="empty">Loading videos…</div></div>
+</main>
+
+<footer>
+  <div class="footer-in">
+    <div><b>Video Library</b><br>High-quality downloads with ready-to-post captions.</div>
+    <div>Green tick = already downloaded on this device.<br>New videos are added automatically.</div>
+  </div>
+</footer>
 
 <script>
-let VIDEOS = [], activeCat = "Sab";
+let VIDEOS = [], activeCat = "All", activeStatus = "all";
 const list = document.getElementById("list");
-const filtersEl = document.getElementById("filters");
 const searchEl = document.getElementById("search");
+const LS_KEY = "video_library_downloaded_v1";
 
-function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function loadDownloaded(){
+  try { return new Set(JSON.parse(localStorage.getItem(LS_KEY) || "[]")); }
+  catch(e){ return new Set(); }
+}
+let downloaded = loadDownloaded();
+function saveDownloaded(){
+  try { localStorage.setItem(LS_KEY, JSON.stringify([...downloaded])); } catch(e){}
+}
+function isDownloaded(v){ return downloaded.has(v.id); }
+function numLabel(v){ return "#" + String(v.number || 0).padStart(3, "0"); }
+function esc(s){ return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
 
 async function copyText(text, btn){
   let ok = false;
@@ -71,42 +163,61 @@ async function copyText(text, btn){
     ta.remove();
   }
   const old = btn.textContent;
-  btn.textContent = ok ? "✓ Copy ho gaya!" : "Copy nahi hua — dobara dabao";
+  btn.textContent = ok ? "✓ Copied!" : "Copy failed — tap again";
   btn.classList.add("done");
   setTimeout(() => { btn.textContent = old; btn.classList.remove("done"); }, 1600);
 }
 
+function updateStats(){
+  const total = VIDEOS.length;
+  const done = VIDEOS.filter(isDownloaded).length;
+  document.getElementById("stat-total").textContent = total;
+  document.getElementById("stat-downloaded").textContent = done;
+  document.getElementById("stat-pending").textContent = total - done;
+  document.getElementById("progress-line").textContent = "Downloaded: " + done + " / Total: " + total;
+  document.getElementById("progress-fill").style.width = (total ? (done / total * 100) : 0) + "%";
+}
+
 function render(){
+  updateStats();
   const q = searchEl.value.trim().toLowerCase();
   const items = VIDEOS.filter(v =>
-    (activeCat === "Sab" || v.category === activeCat) &&
-    (!q || (v.title + " " + v.description + " " + v.hashtags).toLowerCase().includes(q))
+    (activeCat === "All" || v.category === activeCat) &&
+    (activeStatus === "all" || (activeStatus === "downloaded") === isDownloaded(v)) &&
+    (!q || (numLabel(v) + " " + v.title + " " + v.description + " " + v.hashtags).toLowerCase().includes(q))
   );
-  if (!items.length){ list.innerHTML = '<div class="empty">Koi video nahi mila.</div>'; return; }
-  list.innerHTML = items.map((v, i) => `
-    <div class="card">
+  if (!items.length){ list.innerHTML = '<div class="empty">No videos found. Try a different search or filter.</div>'; return; }
+  list.innerHTML = items.map((v, i) => {
+    const done = isDownloaded(v);
+    return `
+    <article class="card ${done ? "downloaded" : ""}" data-card="${esc(v.id)}">
       <div class="poster-wrap">
-        <img class="poster" src="${v.poster}" alt="">
-        <span class="badge">${esc(v.category)}</span>
+        <img class="poster" src="${esc(v.poster)}" alt="${esc(v.title)}" loading="lazy">
+        <span class="num-badge">${numLabel(v)}</span>
+        <span class="cat-badge">${esc(v.category)}</span>
         <span class="dur">${esc(v.duration || "")}</span>
-        <button class="play-btn" data-play="${i}" aria-label="Video dekho"><span>▶</span></button>
+        <span class="tick-badge">✓ Downloaded</span>
+        <button class="play-btn" data-play="${i}" aria-label="Play preview"><span>▶</span></button>
       </div>
-      <iframe class="preview" id="prev-${i}" allow="autoplay" allowfullscreen></iframe>
+      <iframe class="preview" id="prev-${i}" allow="autoplay" allowfullscreen title="Video preview"></iframe>
       <div class="body">
         <div class="title">${esc(v.title)}</div>
-        <div class="date">${esc(v.date || "")}</div>
+        <div class="meta">Video ${numLabel(v)} &nbsp;•&nbsp; ${esc(v.category)} &nbsp;•&nbsp; ${esc(v.date || "")}</div>
         <div class="desc">${esc(v.description)}</div>
         <div class="tags">${esc(v.hashtags)}</div>
-        <a class="dl" href="https://drive.google.com/uc?id=${v.drive_id}&export=download">⬇ Video Download karo (High Quality)</a>
+        <div class="spacer"></div>
+        <a class="dl" data-download="${i}" href="https://drive.google.com/uc?id=${v.drive_id}&export=download">${done ? "✓ Downloaded — Download Again" : "⬇ Download Video (High Quality)"}</a>
+        <button class="unmark" data-unmark="${i}">Remove green tick (mark as not downloaded)</button>
         <div class="copy-grid">
-          <button class="copy-btn" data-copy="title" data-i="${i}">Title copy karo</button>
-          <button class="copy-btn" data-copy="description" data-i="${i}">Description copy karo</button>
-          <button class="copy-btn" data-copy="hashtags" data-i="${i}">Hashtags copy karo</button>
-          <button class="copy-btn" data-copy="pinned" data-i="${i}">Pinned comment copy</button>
-          <button class="copy-btn copy-all" data-copy="all" data-i="${i}">📋 Poora Caption copy karo (Description + Hashtags)</button>
+          <button class="copy-btn" data-copy="title" data-i="${i}">Copy Title</button>
+          <button class="copy-btn" data-copy="description" data-i="${i}">Copy Description</button>
+          <button class="copy-btn" data-copy="hashtags" data-i="${i}">Copy Hashtags</button>
+          <button class="copy-btn" data-copy="pinned" data-i="${i}">Copy Pinned Comment</button>
+          <button class="copy-btn copy-all" data-copy="all" data-i="${i}">📋 Copy Full Caption (Description + Hashtags)</button>
         </div>
       </div>
-    </div>`).join("");
+    </article>`;
+  }).join("");
 
   list.querySelectorAll("[data-play]").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -115,6 +226,27 @@ function render(){
       frame.src = "https://drive.google.com/file/d/" + v.drive_id + "/preview";
       frame.style.display = "block";
       btn.closest(".poster-wrap").style.display = "none";
+    });
+  });
+  list.querySelectorAll("[data-download]").forEach(a => {
+    a.addEventListener("click", () => {
+      const v = items[+a.dataset.download];
+      downloaded.add(v.id);
+      saveDownloaded();
+      // Update this card + counters in place (no full re-render, so the
+      // download navigation is never disturbed).
+      const card = a.closest(".card");
+      card.classList.add("downloaded");
+      a.textContent = "✓ Downloaded — Download Again";
+      updateStats();
+    });
+  });
+  list.querySelectorAll("[data-unmark]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const v = items[+btn.dataset.unmark];
+      downloaded.delete(v.id);
+      saveDownloaded();
+      render();
     });
   });
   list.querySelectorAll("[data-copy]").forEach(btn => {
@@ -132,19 +264,33 @@ function render(){
 }
 
 function renderFilters(){
-  const cats = ["Sab", ...new Set(VIDEOS.map(v => v.category))];
-  filtersEl.innerHTML = cats.map(c =>
+  const statusEl = document.getElementById("status-filters");
+  const statuses = [["all", "All Videos"], ["pending", "Not Downloaded"], ["downloaded", "✓ Downloaded"]];
+  statusEl.innerHTML = '<span class="filter-label">Status</span>' + statuses.map(([key, label]) =>
+    `<button class="chip status ${key === activeStatus ? "active" : ""}" data-status="${key}">${label}</button>`).join("");
+  statusEl.querySelectorAll("[data-status]").forEach(ch => ch.addEventListener("click", () => {
+    activeStatus = ch.dataset.status; renderFilters(); render();
+  }));
+
+  const catEl = document.getElementById("cat-filters");
+  const cats = ["All", ...new Set(VIDEOS.map(v => v.category))];
+  catEl.innerHTML = '<span class="filter-label">Category</span>' + cats.map(c =>
     `<button class="chip ${c === activeCat ? "active" : ""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
-  filtersEl.querySelectorAll(".chip").forEach(ch => ch.addEventListener("click", () => {
+  catEl.querySelectorAll("[data-cat]").forEach(ch => ch.addEventListener("click", () => {
     activeCat = ch.dataset.cat; renderFilters(); render();
   }));
 }
 
+document.querySelectorAll("[data-nav-filter]").forEach(a => {
+  a.addEventListener("click", () => {
+    activeStatus = a.dataset.navFilter; renderFilters(); render();
+  });
+});
 searchEl.addEventListener("input", render);
 fetch("videos.json?v=" + Date.now())
   .then(r => r.json())
   .then(d => { VIDEOS = d.videos || []; renderFilters(); render(); })
-  .catch(() => { list.innerHTML = '<div class="empty">Video list load nahi hui — page refresh karo.</div>'; });
+  .catch(() => { list.innerHTML = '<div class="empty">Could not load the video list — please refresh the page.</div>'; });
 </script>
 </body>
 </html>

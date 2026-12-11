@@ -66,7 +66,10 @@ def main():
     path = os.path.join(HERE, "videos.json")
     data = json.load(open(path))
     data["videos"] = [v for v in data["videos"] if v["id"] != vid_id]
+    # Permanent video number: next after the highest existing number.
+    next_number = max([v.get("number", 0) for v in data["videos"]] + [0]) + 1
     data["videos"].insert(0, {
+        "number": next_number,
         "id": vid_id, "title": a.title, "category": a.category,
         "date": datetime.date.today().isoformat(), "duration": dur,
         "poster": poster_rel, "drive_id": drive_id,
