@@ -367,7 +367,7 @@ function render(){
         <div class="desc">${esc(v.description)}</div>
         <div class="tags">${esc(v.hashtags)}</div>
         <div class="spacer"></div>
-        <a class="dl" data-download="${i}" href="https://drive.google.com/uc?id=${v.drive_id}&export=download">${dl ? "✓ Downloaded — Download Again" : "⬇ Download Video (High Quality)"}</a>
+        <a class="dl" data-download="${i}" href="https://drive.usercontent.google.com/download?id=${v.drive_id}&export=download&confirm=t">${dl ? "✓ Downloaded — Download Again (Original Quality)" : "⬇ Download Video (Original High Quality)"}</a>
         <button class="reset-btn" data-reset="${i}">Reset — mark as new (bring back if removed)</button>
         <div class="copy-grid">
           <button class="copy-btn" data-copy="title" data-i="${i}">Copy Title</button>

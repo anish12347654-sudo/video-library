@@ -50,6 +50,12 @@ def main():
     drive_id = json.loads(out)["id"]
     print("Drive id:", drive_id)
 
+    # 1b. Anyone-with-link viewer — warna site par "request access" aata hai.
+    run([DRIVE_CLI, "drive", "permissions", "create",
+         "--params", json.dumps({"fileId": drive_id}),
+         "--json", json.dumps({"type": "anyone", "role": "reader"})])
+    print("Sharing: anyone with link can view/download")
+
     # duration auto
     dur = a.duration
     if not dur:
