@@ -1,6 +1,19 @@
 {
  "videos": [
   {
+   "number": 11,
+   "id": "coordinate-treasure-hunt-pixijs-game-maths-20261214",
+   "title": "Coordinate Treasure Hunt — PixiJS Game Maths",
+   "category": "Maths",
+   "date": "2026-12-14",
+   "duration": "47 sec",
+   "poster": "posters/coordinate-treasure-hunt-pixijs-game-maths-20261214.jpg",
+   "drive_id": "17IiUQcs8oDBdMliVmOORqiIt9mnXMsW7",
+   "description": "Khazana chhupa hai (3, 4) par — wahan pahunch sakte ho?\n\nGraph par pehle X kadam right, phir Y kadam upar.\nGalat jagah gaye to buzz, sahi jagah coin fountain!\nStyle: PixiJS 2D game duniya.\n\nAB TUM BATAO: (0,0) se (5,2) tak kitne kadam lagenge?\nCOMMENT me jawab likho — sahi wala pin hoga!",
+   "hashtags": "#maths #coordinates #graph #pixijs #gamemaths #mathshorts #hindimaths #education #mathreels",
+   "pinned_comment": "(5,2) tak kitne kadam? Comment me jawab do!"
+  },
+  {
    "number": 10,
    "id": "prime-numbers-ki-chhalni-lottie-sieve-20261214",
    "title": "Prime Numbers Ki Chhalni — Lottie Sieve",
