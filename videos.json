@@ -1,6 +1,19 @@
 {
  "videos": [
   {
+   "number": 18,
+   "id": "0-999-1-sach-me-anidoodle-magic-20261214",
+   "title": "0.999... = 1 Sach Me? — Anidoodle Magic",
+   "category": "Maths",
+   "date": "2026-12-14",
+   "duration": "48 sec",
+   "poster": "posters/0-999-1-sach-me-anidoodle-magic-20261214.jpg",
+   "drive_id": "1wTFgP_Qw7sYvhenLHeQWyXqOpJVmK0Os",
+   "description": "0.999... aur 1 — dono alag hain ya ek hi?\n\nMaths kehta hai: dono bilkul barabar hain, beech me koi number hi nahi hai!\nDimaag manne ko taiyaar nahi hota, par proof saamne hai.\nStyle: Anidoodle pencil-watercolour, udti titli.\n\nTum maante ho ya nahi? Haan/Na COMMENT karo!",
+   "hashtags": "#maths #mindblown #mathtricks #infinity #mathshorts #hindimaths #education #mathreels",
+   "pinned_comment": "0.999... = 1, sach me? Haan ya Na — apni side chuno"
+  },
+  {
    "number": 17,
    "id": "euler-formula-v-e-f-2-three-js-3d-shapes-20261214",
    "title": "Euler Formula V-E+F=2 — Three.js 3D Shapes",
